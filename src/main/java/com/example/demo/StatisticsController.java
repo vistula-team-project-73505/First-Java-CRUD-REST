@@ -19,7 +19,7 @@ public class StatisticsController {
     public Map<String, Object> getStatistics() {
         return Map.of(
                 "totalCustomers", customerService.getAllCustomers().size(),
-                "contributorStudentId", "73505"
+                "contributorStudentId", "73927"
         );
     }
 }
