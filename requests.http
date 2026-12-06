@@ -1,0 +1,37 @@
+
+GET http://localhost:8080/api/customers
+
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@example.com"
+}
+
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Mary",
+  "lastName": "Brown",
+  "email": "mary.brown@example.com"
+}
+
+GET http://localhost:8080/api/customers/1
+
+GET http://localhost:8080/api/customers?name=John
+
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Williams",
+  "email": "john.williams@example.com"
+}
+
+DELETE http://localhost:8080/api/customers/2
+
+GET http://localhost:8080/api/customers/statistics
