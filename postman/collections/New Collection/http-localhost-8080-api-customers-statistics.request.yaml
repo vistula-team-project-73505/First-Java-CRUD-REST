@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8080/api/customers/statistics
+description: ""
+url: http://localhost:8080/api/customers/statistics
+method: GET
+body:
+  type: json
+  content: '{"firstName":"Joseph","lastName":"Smith","email":"joe@gmail.com"}'
+order: 1000

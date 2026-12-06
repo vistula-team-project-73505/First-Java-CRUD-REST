@@ -130,7 +130,7 @@ Screenshots of the tests are available in the `doc` folder.
 ## 9. GitHub Pull Requests
 
 **Partner's contribution to my repository:**  
-[ADD MERGED PULL REQUEST LINK]
+https://github.com/vistula-team-project-73505/First-Java-CRUD-REST/pull/1
 
 **My contribution to my partner's repository:**  
 [ADD MERGED PULL REQUEST LINK]
