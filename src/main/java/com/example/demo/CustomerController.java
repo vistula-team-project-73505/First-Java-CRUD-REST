@@ -33,15 +33,24 @@ public class CustomerController {
     }
 
     @PostMapping
-    public ResponseEntity<Customer> addCustomer(@RequestBody Customer customer) {
+    public ResponseEntity<?> addCustomer(@RequestBody Customer customer) {
+        if (!isValidCustomer(customer)) {
+            return ResponseEntity.badRequest().body("Invalid customer data. First name, last name and a valid email are required.");
+        }
+
         Customer savedCustomer = customerService.addCustomer(customer);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedCustomer);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Customer> updateCustomer(
+    public ResponseEntity<?> updateCustomer(
             @PathVariable Long id,
             @RequestBody Customer customer) {
+
+        if (!isValidCustomer(customer)) {
+            return ResponseEntity.badRequest().body("Invalid customer data. First name, last name and a valid email are required.");
+        }
+
         return customerService.updateCustomer(id, customer)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -53,5 +62,15 @@ public class CustomerController {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();
+    }
+
+    private boolean isValidCustomer(Customer customer) {
+        return customer != null
+                && customer.getFirstName() != null
+                && !customer.getFirstName().isBlank()
+                && customer.getLastName() != null
+                && !customer.getLastName().isBlank()
+                && customer.getEmail() != null
+                && customer.getEmail().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
     }
 }
